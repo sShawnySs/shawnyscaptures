@@ -32,6 +32,7 @@
     "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab.",
     "image": "../../public/photos/about/portrait.webp",
     "weddings": {
+      "face": true,
       "messages": [
         "I’ve loved photography for over 15 years, and shot weddings for the last three, including as part of the senior team at [iki](https://www.helloikicompany.com/).",
         "When I’m not behind a camera, I’m a [designer](https://shawn-sim-designs.vercel.app/). And I’m planning my own wedding too, so I know how much there is to think about.",
@@ -80,8 +81,8 @@
     "events": "Send me the run sheet, or just the date and the venue, and I’ll come back with a quote that fits.",
     "others": "Tell me the idea, however rough. I’ll come back with how I’d shoot it and what it would cost.",
     "rates": {
-      "heading": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion.",
-      "text": "Longer day, two venues, a smaller budget? Tell me what you need and I’ll quote to fit."
+      "heading": "when you book a wedding day and a pre‑wedding together.",
+      "text": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion."
     },
     "faq": "Still have a question, or a day that doesn’t fit these packages? Ask me directly.",
     "album": "Like what you see here? Tell me about your day and I’ll tell you how I’d photograph it."

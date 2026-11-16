@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "rm -rf dist && mkdir dist && cp -R drafts data public dist/",
+  "buildCommand": "rm -rf dist && mkdir dist && cp -R drafts data public dist/ && cp public/favicon.ico dist/",
   "outputDirectory": "dist",
   "installCommand": "",
   "redirects": [

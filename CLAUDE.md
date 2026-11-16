@@ -21,8 +21,8 @@ https://shawnyscaptures.myportfolio.com/. Sibling of the design portfolio at
   away it turns into the paper tab bar that sticks to the top, its type inverting and the categories opening (Weddings,
   Family, Events, Others, FAQ: `#/weddings` ... `#/faq`; Rates and Enquire stay pinned at the right, and on a phone the
   categories scroll sideways underneath a frosted, shaded top layer of the logo and the two links). Album boxes show their name and a short slideshow only on hover;
-  a small about section (Shawn's portrait beside the tab's words from tablet up, above them on a phone, his name under them: `about` in `site.json`), and the tab's
-  content (a wall of album boxes, the rates, or the FAQ), on Weddings and Rates the clients' reviews (`reviews` in `site.json`), then a dark card whose line follows the page and whose heading changes only on Rates (`closing` in `site.json`). `#/album/<slug>` and `#/enquire` are separate views
+  a small about section (the greeting “Hello, I’m Shawn!” and the tab's words in the body face; Shawn's portrait beside them on Weddings only, `"face": true`: `about` in `site.json`), and the tab's
+  content (a wall of album boxes, the rates, or the FAQ), on Weddings and Rates the clients' reviews (`reviews` in `site.json`), then a dark card whose line follows the page; on Rates it leads with the wedding + pre-wedding offer ("10% off" in Honey, from `pricing.bundle.discount`) (`closing` in `site.json`). `#/album/<slug>` and `#/enquire` are separate views
   under the same bar. `index.html` + `site.js` + `site.css` hold all of it; `base.css` holds the tokens
   (bright neutral white, Wittgenstein, the design portfolio's spacing and radii). `concepts/a|b|c.html` are the
   earlier v0.2 landing studies with their own `concepts/base.css`. Serve the folder root (launch config

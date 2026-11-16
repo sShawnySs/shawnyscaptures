@@ -85,16 +85,24 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
 /* Set like a review (Kind words, below): the words in the display face, then a small photo and the name. */
 .about-card { margin: 0; display: grid; gap: var(--space-5); }
 .about-text { transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
-.about .about-text { max-width: 60ch; }   /* wider than a review's pull-out: it is the tab's introduction */
-.about-text p + p { margin-top: var(--space-4); }   /* one short paragraph per thought, so it reads in steps */
+.about .about-text { max-width: 60ch;   /* wider than a review's pull-out: it is the tab's introduction */
+  /* the body face at the body rung (16 px), two below the lede the reviews use (Shawn, 2026-11-13) */
+  font: 400 var(--fs-body)/var(--lh-body) var(--font-body); letter-spacing: 0; }
+.about-text p + p { margin-top: var(--space-3); }   /* one short paragraph per thought; 12 px, as the site's other runs of short paragraphs (reviews, enquiry) */
 .about.swap .about-text { opacity: 0; transform: translateY(4px); }
 .about-hello { margin-bottom: var(--space-3); font: 400 var(--fs-h2)/var(--lh-title) var(--font-display); letter-spacing: var(--track-title); }   /* the greeting, a step up from the words */
 /* the portrait: big enough to know him by. On a phone above the words; from tablet up beside them. */
 .about-face { width: 132px; aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; }
 .about-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.about.no-face .about-face { display: none; }   /* the portrait shows on Weddings only; the other tabs keep the greeting and words */
 @media (min-width: 768px) {
-  .about-card { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-7); align-items: center; }
-  .about-face { width: clamp(180px, 20vw, 260px); }
+  /* the portrait is exactly as tall as the greeting and the words beside it (Shawn, 2026-11-13): the row takes the
+     text's height, the photo stretches to it and crops to fit */
+  .about-card { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-7); align-items: stretch; }
+  .about-face { position: relative; aspect-ratio: auto; }
+  .about-face img { position: absolute; inset: 0; }
+  .about.no-face .about-card { grid-template-columns: minmax(0, 1fr); }
+  .about-face { width: clamp(180px, 18vw, 240px); }
 }
 @media (min-width: 768px) { .bubble { font-size: 1.0625rem; padding: 12px 18px 13px; } }
 @media (min-width: 768px) { .about { padding-block: calc(var(--nav-h) + var(--space-7)) var(--space-9); } }
@@ -169,8 +177,6 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
 /* Rates read like the FAQ: no boxes, a heading over full-width rows between hairlines, and room between the groups. */
 .rates { display: grid; gap: var(--space-9); }
 .rate h2 { margin-bottom: var(--space-5); }
-.rate-lead { margin: calc(-1 * var(--space-3)) 0 var(--space-5); color: var(--ink-quiet); }
-.rate s { text-decoration-thickness: 1px; }
 .rate table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
 .rate tr { border-top: 1px solid var(--line); }
 .rate tr:last-child { border-bottom: 1px solid var(--line); }
@@ -258,6 +264,8 @@ form.enquiry [aria-invalid='true'] { border-color: var(--terracotta); }
 .closing-box { display: grid; gap: var(--space-5); padding: var(--space-3); border-radius: var(--radius-panel); background: var(--dark); color: var(--on-dark); }
 .closing-text { padding: var(--space-5) var(--space-4) var(--space-4); align-self: center; }
 .closing-text h2 { max-width: 22ch; }
+/* Rates: the offer, large, in Honey (the brand's accent for type on dark grounds, 8:1 here) */
+.closing-offer { margin: 0 0 var(--space-3) !important; font: 400 var(--fs-mega)/var(--lh-mega) var(--font-display); letter-spacing: var(--track-mega); color: var(--honey) !important; }
 .closing-text p { margin: var(--space-4) 0 var(--space-6); max-width: 44ch; color: var(--on-dark-quiet); }
 .closing-box :focus-visible { outline-color: var(--on-dark); }
 @media (min-width: 768px) { .closing-text { padding: var(--space-8) var(--space-7); } }   /* the words alone on the dark card, no print beside them */
