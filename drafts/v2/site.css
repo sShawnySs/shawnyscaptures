@@ -173,21 +173,38 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
 .empty p { margin: var(--space-3) 0 var(--space-5); max-width: 44ch; }
 @media (min-width: 768px) { .empty { grid-template-columns: minmax(0, 420px) 1fr; gap: var(--space-7); } .empty .box { aspect-ratio: 4 / 5; } }
 
-/* ---------- rates, faq ---------- */
-/* Rates read like the FAQ: no boxes, a heading over full-width rows between hairlines, and room between the groups. */
-.rates { display: grid; gap: var(--space-9); }
-.rate h2 { margin-bottom: var(--space-5); }
-.rate table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
-.rate tr { border-top: 1px solid var(--line); }
-.rate tr:last-child { border-bottom: 1px solid var(--line); }
-.rate th, .rate td { padding: var(--space-5) var(--space-4) var(--space-5) 0; text-align: left; vertical-align: baseline; font-weight: 400; }
-.rate th { width: 9em; font: 400 var(--fs-h3)/1.3 var(--font-display); white-space: nowrap; }
-.rate td { font-size: var(--fs-small); }
-.rate .price { width: 5em; padding-right: 0; text-align: right; font: 400 var(--fs-h3)/1.3 var(--font-display); }
-.rate > p { margin-top: var(--space-4); }
-.rates > p { max-width: var(--measure); }
-@media (max-width: 559px) { .rate tr { display: grid; grid-template-columns: 1fr auto; } .rate th { width: auto; padding-bottom: 0; }
-  .rate td:not(.price) { grid-column: 1 / -1; grid-row: 2; padding-top: 2px; } .rate .price { grid-column: 2; grid-row: 1; padding-bottom: 0; } }
+/* ---------- investment, faq ---------- */
+/* Investment: one card per kind of shoot (after the Showit "Cleo" template's investment page). A photo fills one half,
+   the words the other: kind and starting price in small capitals, the name in the display face, a description in the
+   body face, the hour options between hairlines, what's included with the brand's rays as bullets, then Enquire. */
+.investment { display: grid; gap: var(--space-9); }
+.investment > p { max-width: var(--measure); }
+.pkg { display: grid; gap: var(--space-6); }
+.pkg-pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; background: var(--paper-deep); }
+.pkg-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pkg-kind { margin-bottom: var(--space-3); font: 500 var(--fs-caption)/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-quiet); }
+.pkg-body h2 { margin-bottom: var(--space-4); }
+.pkg-desc { max-width: 52ch; margin-bottom: var(--space-5); font: 400 var(--fs-body)/var(--lh-body) var(--font-body); }
+.pkg-tiers { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.pkg-tiers tr { border-top: 1px solid var(--line); }
+.pkg-tiers tr:last-child { border-bottom: 1px solid var(--line); }
+.pkg-tiers th, .pkg-tiers td { padding: var(--space-4) var(--space-4) var(--space-4) 0; text-align: left; vertical-align: baseline; font-weight: 400; }
+.pkg-tiers th { width: 7em; font: 400 var(--fs-h3)/1.3 var(--font-display); white-space: nowrap; }
+.pkg-tiers td { font-size: var(--fs-small); }
+.pkg-tiers .price { width: 5em; padding-right: 0; text-align: right; font: 400 var(--fs-h3)/1.3 var(--font-display); }
+.pkg-body > .small { margin-top: var(--space-3); }
+.pkg-inc-head { margin: var(--space-6) 0 var(--space-3); font: 500 var(--fs-caption)/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.pkg-inc { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
+.pkg-inc li { position: relative; padding-left: 26px; font-size: var(--fs-body); line-height: var(--lh-body); }
+.pkg-inc li::before { content: ''; position: absolute; left: 0; top: .5em; width: 16px; height: 7px;
+  background: url(../../public/assets/rays-golden-hour.svg) center / contain no-repeat; }   /* the rays, as the brand uses them for bullets */
+@media (min-width: 900px) {
+  .pkg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: stretch; }
+  .pkg-pic { aspect-ratio: auto; min-height: 560px; }
+  .pkg-body { align-self: center; padding-block: var(--space-6); }
+}
+@media (max-width: 559px) { .pkg-tiers tr { display: grid; grid-template-columns: 1fr auto; } .pkg-tiers th { width: auto; padding-bottom: 0; }
+  .pkg-tiers td:not(.price) { grid-column: 1 / -1; grid-row: 2; padding-top: 2px; } .pkg-tiers .price { grid-column: 2; grid-row: 1; padding-bottom: 0; } }
 
 .faq { width: 100%; }
 .faq details { border-top: 1px solid var(--line); }

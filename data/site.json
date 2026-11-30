@@ -59,7 +59,7 @@
         "Tell me what you have in mind, and we’ll work it out together."
       ]
     },
-    "rates": {
+    "investment": {
       "messages": [
         "Plain prices, in Singapore dollars.",
         "Half on confirmation, half a week after the shoot."
@@ -80,7 +80,7 @@
     "family": "Tell me who’s coming and where you’d like to be. I’ll suggest a time with good light.",
     "events": "Send me the run sheet, or just the date and the venue, and I’ll come back with a quote that fits.",
     "others": "Tell me the idea, however rough. I’ll come back with how I’d shoot it and what it would cost.",
-    "rates": {
+    "investment": {
       "heading": "when you book a wedding day and a pre‑wedding together.",
       "text": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion."
     },
@@ -158,6 +158,53 @@
         }
       ],
       "extraHour": 250
+    },
+    "cards": {
+      "_note": "The Investment page: one card per kind of shoot (Shawn, 2026-11-30), a photo on one half and the words on the other. `tiers` names the price list in `pricing` it shows. Names are Claude's proposals; `includes` lists only what Shawn confirmed (planning call, timeline help, online gallery, printing rights) plus facts already on the site. `photo` null shows a print until one is chosen.",
+      "items": [
+        {
+          "tiers": "wedding",
+          "kind": "Wedding day",
+          "name": "The Whole Story",
+          "description": "From getting ready to the last dance, or just the part of the day that matters most to you. Choose the hours, and I’ll help you spend them well.",
+          "photo": "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548760/shawnys/brinston-chrestella/554f97af-e90c-48d8-860c-521407919cc5-rw-1920.jpg",
+          "includes": [
+            "A planning call before the day",
+            "Help planning your photography timeline",
+            "Every photograph edited, delivered as high-resolution JPEGs",
+            "A private online gallery",
+            "Personal printing rights"
+          ]
+        },
+        {
+          "tiers": "preWedding",
+          "kind": "Pre-wedding and maternity",
+          "name": "Golden Hour",
+          "description": "A slower shoot at one to four places that mean something to you, timed for the softest light of the day. Maternity sessions work the same way.",
+          "photo": "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548744/shawnys/clarence-daraelle/15d33a42-b4a7-48c7-9806-9d0624356804-rw-1920.jpg",
+          "includes": [
+            "A planning call before the shoot",
+            "Help planning where to go and when",
+            "Every photograph edited, delivered as high-resolution JPEGs",
+            "A private online gallery",
+            "Personal printing rights"
+          ]
+        },
+        {
+          "tiers": "events",
+          "kind": "Events",
+          "name": "Run of Show",
+          "description": "Launches, dinners and celebrations, covered by someone who works in events by day. I shoot to your run sheet and stay out of the way.",
+          "photo": null,
+          "includes": [
+            "A planning call before the event",
+            "Help planning the timeline around your run sheet",
+            "Every photograph edited, delivered as high-resolution JPEGs",
+            "A private online gallery",
+            "Personal printing rights"
+          ]
+        }
+      ]
     },
     "bundle": {
       "_note": "A wedding day and a pre-wedding booked together: `discount` percent off the two (Shawn, 2026-11-13). `pairs` are the examples shown, wedding hours with pre-wedding hours; any pairing gets the discount.",

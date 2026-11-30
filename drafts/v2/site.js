@@ -1,6 +1,6 @@
 // Shawnys Captures draft v0.3. One page, hash routes, everything drawn from data/site.json.
 //   #/                       the opening photograph, then the tab bar with the first tab open
-//   #/weddings · #/family · #/events · #/others · #/rates · #/faq     the tabs (the page stays put, the tab changes)
+//   #/weddings · #/family · #/events · #/others · #/investment · #/faq   (#/rates still opens Investment)     the tabs (the page stays put, the tab changes)
 //   #/album/<slug>           an album              #/enquire     the enquiry form
 import { mountHero, mountIntro, trio, sized } from './landing.js';
 import { mountLight } from './light.js';
@@ -28,7 +28,7 @@ const printFor = (slug) => PRINTS[Math.max(0, TABS.findIndex((t) => t.slug === s
 
 // ---------------------------------------------------------------- tabs
 // The tab links are in index.html (they work before any data arrives). Categories added to site.json later join them.
-const TABS = [...categories.map((c) => ({ slug: c.slug, label: c.label, cat: c })), { slug: 'rates', label: 'Rates' }, { slug: 'faq', label: 'FAQ' }];
+const TABS = [...categories.map((c) => ({ slug: c.slug, label: c.label, cat: c })), { slug: 'investment', label: 'Investment' }, { slug: 'faq', label: 'FAQ' }];
 for (const c of categories) if (!$(`#tabs a[href="#/${c.slug}"]`))
   $('#tabs a[href="#/faq"]').parentElement.insertAdjacentHTML('beforebegin', `<li><a class="tab" href="#/${esc(c.slug)}">${esc(c.label)}</a></li>`);
 mountLight($('#light'), '../../public/textures/print-glow.webp');
@@ -90,21 +90,39 @@ function drawCategory(cat) {
   </section>`;
 }
 
-// ---------------------------------------------------------------- rates, faq
-function drawRates() {
-  const pw = pricing.preWedding;
-  const rows = (list, extra) => list.map((p) => `<tr><th scope="row">${hours(p.hours)}</th>
-    <td>At least ${p.minImages} photographs${extra ? extra(p) : ''}<span class="quiet"> · one-week delivery, add ${money(p.expedited)}</span></td><td class="price">${money(p.price)}</td></tr>`).join('');
-  const ev = pricing.events;
-  return `<section class="container bleed tab-body rates">
-    <h1 class="visually-hidden">Rates</h1>
-    <div class="rate"><h2>Wedding day</h2><table>${rows(pricing.wedding)}</table>
-      <p class="small quiet">A split day (morning and evening, with a break) adds ${money(pricing.weddingExtras.splitDay)}. Each extra hour is ${money(pricing.weddingExtras.extraHour)}.</p></div>
-    <div class="rate"><h2>${esc(pw.label)}</h2><table>${rows(pw.packages, (q) => `, ${q.locations} ${q.locations === '1' ? 'location' : 'locations'}`)}</table>
-      <p class="small quiet">Each extra hour is ${money(pw.extraHour)}.</p></div>
-    ${ev ? `<div class="rate"><h2>${esc(ev.label)}</h2><table>${rows(ev.packages)}</table>
-      <p class="small quiet">Each extra hour is ${money(ev.extraHour)}. Family sessions are quoted to fit: <a class="link" href="#/enquire">ask me</a>.</p></div>` : ''}
-    <p class="small quiet">${esc(pricing.delivery.replace('; expedited is', ' for delivery. Expedited delivery is').replace('–', ' to '))}. ${esc(pricing.payment.replace('50% on', 'Half on').replace(', 50%', ', and half'))}.</p>
+// ---------------------------------------------------------------- investment, faq
+// One card per kind of shoot (pricing.cards): a photo on one half; on the other its name, "from" its lowest price, a short
+// description, its hour options and what's included. After the cards, delivery and payment in a line.
+function drawInvestment() {
+  const lists = { wedding: pricing.wedding, preWedding: pricing.preWedding.packages, events: pricing.events?.packages || [] };
+  const notes = {
+    wedding: `A split day (morning and evening, with a break) adds ${money(pricing.weddingExtras.splitDay)}. Each extra hour is ${money(pricing.weddingExtras.extraHour)}.`,
+    preWedding: `Each extra hour is ${money(pricing.preWedding.extraHour)}.`,
+    events: pricing.events ? `Each extra hour is ${money(pricing.events.extraHour)}.` : '',
+  };
+  const place = (q) => (q.locations ? `, ${q.locations} ${q.locations === '1' ? 'location' : 'locations'}` : '');
+  const card = (c, i) => {
+    const list = lists[c.tiers] || []; if (!list.length) return '';
+    const from = Math.min(...list.map((p) => p.price));
+    const rows = list.map((p) => `<tr><th scope="row">${hours(p.hours)}</th>
+      <td>At least ${p.minImages} photographs${place(p)}<span class="quiet"> · one-week delivery, add ${money(p.expedited)}</span></td><td class="price">${money(p.price)}</td></tr>`).join('');
+    return `<article class="pkg" aria-labelledby="pkg-${i}">
+      <div class="pkg-pic box${c.photo ? '' : ' print ' + PRINTS[(i + 1) % PRINTS.length]}">${c.photo ? `<img src="${esc(sized(c.photo, 1200))}" alt="" loading="lazy" decoding="async">` : ''}</div>
+      <div class="pkg-body">
+        <p class="pkg-kind">${esc(c.kind)} · from ${money(from)}</p>
+        <h2 id="pkg-${i}">${esc(c.name)}</h2>
+        <p class="pkg-desc">${esc(c.description)}</p>
+        <table class="pkg-tiers">${rows}</table>
+        ${notes[c.tiers] ? `<p class="small quiet">${esc(notes[c.tiers])}</p>` : ''}
+        <h3 class="pkg-inc-head">What’s included</h3>
+        <ul class="pkg-inc">${c.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <a class="pill primary large" href="#/enquire">Enquire about ${esc(c.kind.toLowerCase())}</a>
+      </div></article>`;
+  };
+  return `<section class="container bleed tab-body investment">
+    <h1 class="visually-hidden">The investment</h1>
+    ${(pricing.cards?.items || []).map(card).join('')}
+    <p class="small quiet">${esc(pricing.delivery.replace('; expedited is', ' for delivery. Expedited delivery is').replace('–', ' to '))}. ${esc(pricing.payment.replace('50% on', 'Half on').replace(', 50%', ', and half'))}. Family sessions are quoted to fit: <a class="link" href="#/enquire">ask me</a>.</p>
   </section>`;
 }
 const FAQ = [
@@ -120,7 +138,7 @@ const FAQ = [
 const drawFaq = () => `<section class="container bleed tab-body"><h1 class="visually-hidden">${count(FAQ.length)} questions, answered plainly</h1>
   <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p class="quiet">${esc(a)}</p></details>`).join('')}</div></section>`;
 
-// ---------------------------------------------------------------- reviews: clients' own words (Weddings and Rates)
+// ---------------------------------------------------------------- reviews: clients' own words (Weddings and Investment)
 // A short pull-out from each, with the whole review a click away when there is more. Kept exactly as written.
 function drawReviews() {
   const list = DATA.reviews?.items || []; if (!list.length) return '';
@@ -225,7 +243,7 @@ addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- footer + router
 // The footer, as the design portfolio's: lower-case text links, ↗ on those that leave the site.
 const DESIGN = 'https://shawn-sim-designs.vercel.app/';
-$('#footLinks').innerHTML = [['rates', '#/rates'], ['faq', '#/faq'], ['enquire', '#/enquire'],
+$('#footLinks').innerHTML = [['investment', '#/investment'], ['faq', '#/faq'], ['enquire', '#/enquire'],
   ['email', 'mailto:' + site.email, 'mail'], ['instagram', site.instagram, 'out'], ['design work', DESIGN, 'out']]
   .map(([label, href, kind]) => `<li><a href="${esc(href)}"${kind === 'out' ? ' target="_blank" rel="noopener"' : ''}>${kind ? '<span aria-hidden="true">↗︎&#8239;</span>' : ''}${esc(label)}${kind === 'out' ? '<span class="visually-hidden"> (opens in a new tab)</span>' : ''}</a></li>`).join('');
 // "let's ...": types each phrase, holds it, takes it back and types the next; pauses while the footer is off screen.
@@ -259,7 +277,7 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 let barT = -1, barTick = false, peeked = false;
 [...$('#tabs').children].forEach((li, i) => li.style.setProperty('--i', i));
 // --tabs-w: how wide the categories are when open; --lead, --trail: on a phone, how far they start and end inside
-// the top layer (the logo, and Rates with Enquire) that they slide under
+// the top layer (the logo, and Investment with Enquire) that they slide under
 const measureTabs = () => { tabsWrap.style.setProperty('--tabs-w', $('#tabs').scrollWidth + 'px');
   bar.style.setProperty('--lead', $('.bar-logo').offsetWidth + 'px'); bar.style.setProperty('--trail', $('.bar-end').offsetWidth + 'px'); };
 // which sides have categories out of sight (the fade on a desktop, the shade on a phone)
@@ -316,13 +334,14 @@ function slideshow(tile) {
 
 let prevView = null;
 function route() {
-  const [, a = '', b = ''] = location.hash.match(/^#\/([^/]*)\/?(.*)$/) || [];
+  let [, a = '', b = ''] = location.hash.match(/^#\/([^/]*)\/?(.*)$/) || [];
+  if (a === 'rates') { a = 'investment'; history.replaceState(null, '', '#/investment'); }   // the page's old name
   const tab = TABS.find((t) => t.slug === a) || (!a || a === 'about' ? TABS[0] : null);
   const album = a === 'album' && albums.find((x) => x.slug === decodeURIComponent(b));
   let view = 'notice', title = 'Not found';
   if (tab) { view = 'home'; title = tab.label; drawAbout(tab.slug);
-    content.innerHTML = (tab.cat ? drawCategory(tab.cat) : tab.slug === 'rates' ? drawRates() : drawFaq())
-      + (['weddings', 'rates'].includes(tab.slug) ? drawReviews() : ''); shape();
+    content.innerHTML = (tab.cat ? drawCategory(tab.cat) : tab.slug === 'investment' ? drawInvestment() : drawFaq())
+      + (['weddings', 'investment'].includes(tab.slug) ? drawReviews() : ''); shape();
     content.querySelectorAll('.tile[data-slug]').forEach(slideshow); }
   else if (album) { view = 'album'; title = album.title; drawAlbum(album); }
   else if (a === 'enquire') { view = 'enquire'; title = 'Enquire'; drawEnquire(); }
@@ -338,8 +357,8 @@ function route() {
   const cl = DATA.closing || {};   // the dark card: one heading, a line that fits the page
   const own = cl[tab ? tab.slug : album ? 'album' : ''];   // a line, or { heading, text } for both
   $('#closingHead').textContent = own?.heading || cl.heading || '';
-  // On Rates the card leads with the wedding + pre-wedding offer, its figure from pricing.bundle
-  const offer = tab?.slug === 'rates' && pricing.bundle ? `${pricing.bundle.discount}% off` : '';
+  // On Investment the card leads with the wedding + pre-wedding offer, its figure from pricing.bundle
+  const offer = tab?.slug === 'investment' && pricing.bundle ? `${pricing.bundle.discount}% off` : '';
   $('#closingOffer').textContent = offer; $('#closingOffer').hidden = !offer;
   $('#closingText').textContent = (typeof own === 'string' ? own : own?.text) || cl.default || '';
   viewer.classList.remove('open'); document.body.classList.remove('locked');
