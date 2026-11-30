@@ -52,7 +52,8 @@ function drawAbout(slug) {
     : `<a class="link" href="${href}">${words}</a>`);
   const html = ((about[slug] || about[TABS[0].slug] || {}).messages || []).map((m) => `<p>${link(m)}</p>`).join('');
   const face = !!(about[slug] || {}).face;   // the portrait only where a tab asks for it (Weddings)
-  const put = () => { $('#aboutText').innerHTML = html; $('#about').classList.toggle('no-face', !face); $('#about').classList.remove('swap'); };
+  const hello = (about[slug] || {}).heading || 'Hello, I’m Shawn!';   // each tab's own title; Weddings keeps the greeting
+  const put = () => { $('#aboutHello').textContent = hello; $('#aboutText').innerHTML = html; $('#about').classList.toggle('no-face', !face); $('#about').classList.remove('swap'); };
   if (first || reduce.matches) return put();
   $('#about').classList.add('swap'); setTimeout(put, 220);
 }
@@ -78,7 +79,7 @@ function drawCategory(cat) {
       <div class="box print ${printFor(cat.slug)}" aria-hidden="true"></div>
       <div><h1>No ${esc(cat.label.toLowerCase())} albums up yet.</h1>
         <p class="quiet">Planning one? Tell me about it and I'll send recent work.</p>
-        <a class="pill primary large" href="#/enquire">Ask about ${esc(cat.label.toLowerCase())} ${ARROW}</a></div></div></section>`;
+        <a class="pill primary large" href="#/enquire" aria-label="Enquire about ${esc(cat.label.toLowerCase())}">Enquire</a></div></div></section>`;
   const plural = (t) => (t === 'Wedding' ? 'Wedding day' : t + 's');
   const id = (t) => 'k-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return `<section class="container bleed tab-body">
@@ -93,6 +94,52 @@ function drawCategory(cat) {
 // ---------------------------------------------------------------- investment, faq
 // One card per kind of shoot (pricing.cards): a photo on one half; on the other its name, "from" its lowest price, a short
 // description, its hour options and what's included. After the cards, delivery and payment in a line.
+// The sale sticker: a scalloped badge, Terracotta print in a white die-cut edge, the figure in white at its middle and the
+// offer running round its rim, turning once a minute (held still under reduced motion). Drawn in a 200-unit box centred on 0.
+function sticker(b) {
+  const pts = []; for (let i = 0; i <= 360; i++) { const t = i / 360 * Math.PI * 2, r = 88 + 6 * Math.cos(12 * t);
+    pts.push(`${(r * Math.cos(t)).toFixed(2)} ${(r * Math.sin(t)).toFixed(2)}`); }
+  const edge = `M${pts.join('L')}Z`, ring = (b.line || '').toUpperCase() + ' · ';
+  return `<div class="sticker" role="img" aria-label="${b.discount}% off. ${esc(b.line || '')}.">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <path class="st-edge" d="${edge}"/><path class="st-print" d="${edge}"/>
+      <path id="st-rim" d="M0 -66a66 66 0 1 1 0 132a66 66 0 1 1 0 -132" fill="none"/>
+      <g class="st-ring">${reduce.matches ? '' : '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>'}<text><textPath href="#st-rim" textLength="410" lengthAdjust="spacing">${esc(ring)}</textPath></text></g>
+      <text class="st-fig" y="6" text-anchor="middle">${b.discount}%</text><text class="st-off" y="30" text-anchor="middle">off</text>
+    </svg></div>`;
+}
+// Investment opens on its own introduction instead of the greeting: two photographs (an oval laid over a tall print)
+// with the sticker pressed onto the corner, beside a heading, a line in capitals and the words. about.investment
+function drawFit() {
+  const a = about.investment || {}, st = a.statement || {}, [oval, tall] = a.photos || [];
+  const img = (u, w) => (u ? `<img src="${esc(sized(u, w))}" alt="" loading="lazy" decoding="async">` : '');
+  const hl = (t) => esc(t || '').replace(/==([^=]+)==/g, '<mark class="hl">$1</mark>');   // ==words== are highlighted
+  const point = (p, cls = '') => `<div class="fit-point${cls}"><dt>${esc(p.label)}</dt><dd>${hl(p.text)}</dd></div>`;
+  return `<section class="said container bleed" aria-labelledby="said-head">
+      ${st.kicker ? `<p class="said-kicker">${esc(st.kicker)}</p>` : ''}
+      <h2 id="said-head">${hl(st.heading)}</h2>
+      ${st.text ? `<p class="said-text">${esc(st.text)}</p>` : ''}
+    </section>
+    <section class="fit container bleed" aria-labelledby="fit-head">
+    <div class="fit-pics"><span class="fit-tall">${img(tall, 900)}</span><span class="fit-oval">${img(oval, 600)}</span>
+      ${pricing.bundle ? sticker(pricing.bundle) : ''}</div>
+    <div class="fit-text"><h2 id="fit-head">${esc(a.heading || '')}</h2>
+      ${a.lead ? `<p class="fit-lead">${esc(a.lead)}</p>` : ''}
+      <dl class="fit-points">${(a.points || []).map((p) => point(p)).join('')}${a.offer ? point(a.offer, ' fit-offer') : ''}</dl></div>
+  </section>`;
+}
+// Solid icons for what every package includes, drawn for this site. Huge in each cell's corner and cropped by it,
+// a shade deeper than the Oat ground; their inner details are cut back in Oat (--cut), so they read as texture.
+const INC_ICON = (d) => `<svg class="inc-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+const CUT = 'fill="none" stroke="var(--cut)" stroke-linecap="round" stroke-linejoin="round"';
+const INC_ICONS = {
+  meal: INC_ICON('<path d="M3 2.8a.8.8 0 0 1 1.6 0V7h1.2V2.8a.8.8 0 0 1 1.6 0V7h1.2V2.8a.8.8 0 0 1 1.6 0V8.5a3.5 3.5 0 0 1-2.6 3.4V21a1.2 1.2 0 0 1-2.4 0v-9.1A3.5 3.5 0 0 1 3 8.5Z"/><path d="M16.4 2c2.6 0 4.4 3.6 4.4 8.6V14h-3v7a1.2 1.2 0 0 1-2.4 0V3a1 1 0 0 1 1-1Z"/>'),
+  timeline: INC_ICON(`<circle cx="12" cy="12" r="10.5"/><path d="M12 6.2V12l4 2.2" ${CUT} stroke-width="1.8"/>`),
+  vendors: INC_ICON('<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1Z"/><circle cx="17.5" cy="8" r="3"/><path d="M17.5 13a4.5 4.5 0 0 1 4.5 4.5V21h-4.5v-1a7.4 7.4 0 0 0-2.4-5.5 4.5 4.5 0 0 1 2.4-1.5Z"/>'),
+  edit: INC_ICON(`<rect x="2" y="3" width="20" height="2.2" rx="1.1"/><rect x="2" y="10.9" width="20" height="2.2" rx="1.1"/><rect x="2" y="18.8" width="20" height="2.2" rx="1.1"/><g stroke="var(--cut)" stroke-width="1.4"><circle cx="15" cy="4.1" r="2.6"/><circle cx="8" cy="12" r="2.6"/><circle cx="16.5" cy="19.9" r="2.6"/></g>`),
+  gallery: INC_ICON(`<rect x="6" y="2" width="16" height="16" rx="2.2"/><circle cx="11" cy="7" r="1.9" fill="var(--cut)"/><path d="m7.5 16 4-4.6 2.6 2.6 2.1-2 4.3 4" ${CUT} stroke-width="1.4"/><path d="M2.5 6v13.5a2 2 0 0 0 2 2H18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`),
+  print: INC_ICON(`<rect x="6" y="2" width="12" height="6" rx="1.2"/><rect x="2" y="9" width="20" height="9.5" rx="2.2"/><rect x="6" y="13.5" width="12" height="8.5" rx="1.2" stroke="var(--cut)" stroke-width="1.4"/>`),
+};
 function drawInvestment() {
   const lists = { wedding: pricing.wedding, preWedding: pricing.preWedding.packages, events: pricing.events?.packages || [] };
   const notes = {
@@ -103,26 +150,27 @@ function drawInvestment() {
   const place = (q) => (q.locations ? `, ${q.locations} ${q.locations === '1' ? 'location' : 'locations'}` : '');
   const card = (c, i) => {
     const list = lists[c.tiers] || []; if (!list.length) return '';
-    const from = Math.min(...list.map((p) => p.price));
     const rows = list.map((p) => `<tr><th scope="row">${hours(p.hours)}</th>
       <td>At least ${p.minImages} photographs${place(p)}<span class="quiet"> · one-week delivery, add ${money(p.expedited)}</span></td><td class="price">${money(p.price)}</td></tr>`).join('');
-    return `<article class="pkg" aria-labelledby="pkg-${i}">
+    return `<article class="pkg${c.layout === 'panel' ? ' pkg-panel' : ''}" aria-labelledby="pkg-${i}">
       <div class="pkg-pic box${c.photo ? '' : ' print ' + PRINTS[(i + 1) % PRINTS.length]}">${c.photo ? `<img src="${esc(sized(c.photo, 1200))}" alt="" loading="lazy" decoding="async">` : ''}</div>
       <div class="pkg-body">
-        <p class="pkg-kind">${esc(c.kind)} · from ${money(from)}</p>
+        <p class="pkg-kind">${esc(c.kind)}</p>
         <h2 id="pkg-${i}">${esc(c.name)}</h2>
         <p class="pkg-desc">${esc(c.description)}</p>
         <table class="pkg-tiers">${rows}</table>
         ${notes[c.tiers] ? `<p class="small quiet">${esc(notes[c.tiers])}</p>` : ''}
-        <h3 class="pkg-inc-head">What’s included</h3>
-        <ul class="pkg-inc">${c.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <a class="pill primary large" href="#/enquire">Enquire about ${esc(c.kind.toLowerCase())}</a>
+        <a class="pill primary large" href="#/enquire" aria-label="Enquire about ${esc(c.kind.toLowerCase())}">Enquire</a>
       </div></article>`;
   };
-  return `<section class="container bleed tab-body investment">
+  return drawFit() + `<section class="container bleed tab-body investment">
     <h1 class="visually-hidden">The investment</h1>
+    ${pricing.cards?.includes ? `<section class="inc" aria-labelledby="inc-head"><div class="inc-in">
+      <p class="inc-kicker">${esc(pricing.cards.includesHead?.kicker || '')}</p>
+      <h2 id="inc-head">${esc(pricing.cards.includesHead?.heading || 'Every package includes')}</h2>
+      <ul class="inc-list">${pricing.cards.includes.map((x) => `<li>${INC_ICONS[x.icon] || ''}<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul></div></section>` : ''}
     ${(pricing.cards?.items || []).map(card).join('')}
-    <p class="small quiet">${esc(pricing.delivery.replace('; expedited is', ' for delivery. Expedited delivery is').replace('–', ' to '))}. ${esc(pricing.payment.replace('50% on', 'Half on').replace(', 50%', ', and half'))}. Family sessions are quoted to fit: <a class="link" href="#/enquire">ask me</a>.</p>
+    <p class="small quiet">${esc(pricing.delivery.replace('; expedited is', ' for delivery. Expedited delivery is').replace('–', ' to '))}. ${esc(pricing.payment.replace('50% on', 'Half on').replace(', 50%', ', and half'))}.</p>
   </section>`;
 }
 const FAQ = [
@@ -339,7 +387,7 @@ function route() {
   const tab = TABS.find((t) => t.slug === a) || (!a || a === 'about' ? TABS[0] : null);
   const album = a === 'album' && albums.find((x) => x.slug === decodeURIComponent(b));
   let view = 'notice', title = 'Not found';
-  if (tab) { view = 'home'; title = tab.label; drawAbout(tab.slug);
+  if (tab) { view = 'home'; title = tab.label; drawAbout(tab.slug); $('#about').hidden = tab.slug === 'investment';   // on every tab but Investment, between the opening photograph and the content (2026-11-30)
     content.innerHTML = (tab.cat ? drawCategory(tab.cat) : tab.slug === 'investment' ? drawInvestment() : drawFaq())
       + (['weddings', 'investment'].includes(tab.slug) ? drawReviews() : ''); shape();
     content.querySelectorAll('.tile[data-slug]').forEach(slideshow); }
@@ -357,9 +405,6 @@ function route() {
   const cl = DATA.closing || {};   // the dark card: one heading, a line that fits the page
   const own = cl[tab ? tab.slug : album ? 'album' : ''];   // a line, or { heading, text } for both
   $('#closingHead').textContent = own?.heading || cl.heading || '';
-  // On Investment the card leads with the wedding + pre-wedding offer, its figure from pricing.bundle
-  const offer = tab?.slug === 'investment' && pricing.bundle ? `${pricing.bundle.discount}% off` : '';
-  $('#closingOffer').textContent = offer; $('#closingOffer').hidden = !offer;
   $('#closingText').textContent = (typeof own === 'string' ? own : own?.text) || cl.default || '';
   viewer.classList.remove('open'); document.body.classList.remove('locked');
   content.classList.remove('in'); void content.offsetWidth; content.classList.add('in');

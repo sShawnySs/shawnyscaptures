@@ -29,7 +29,7 @@
     }
   ],
   "about": {
-    "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab.",
+    "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab. `heading` replaces the greeting on that tab (Weddings keeps “Hello, I’m Shawn!”); Investment has no about section.",
     "image": "../../public/photos/about/portrait.webp",
     "weddings": {
       "face": true,
@@ -41,34 +41,65 @@
       ]
     },
     "family": {
+      "heading": "Room to be yourselves",
       "messages": [
         "Photography has been my hobby for over 15 years, and my work for three.",
-        "With families I keep it simple: a few easy directions, then I step back. I look for soft greens, golden light and room to breathe.",
+        "With families I keep it simple: a few easy directions, then I step back. Less posing, more of what you’d do anyway, and I look for soft greens, golden light and room to breathe.",
+        "Before the shoot we’ll pick a place and a time with good light together, and afterwards I take my time editing every photograph.",
         "Mostly, I want you to look like yourselves."
       ]
     },
     "events": {
+      "heading": "Someone who knows a run sheet",
       "messages": [
         "By day I’m an event executive at Experience Matters, on the digital, interactive side of live events.",
-        "So I know how a run sheet works, and which moments matter to the organiser. I’ll be where I need to be, and out of the way when I’m not."
+        "So I know how a run sheet works, and which moments matter to the organiser. I’ll be where I need to be, and out of the way when I’m not.",
+        "We’ll go through the timeline before the day, and I’ll sync with your venue and vendors, so you never have to play middleman."
       ]
     },
     "others": {
+      "heading": "Ideas that don’t fit a box",
       "messages": [
         "More than 30 shoots in, I still like the ideas that don’t fit a box.",
-        "Tell me what you have in mind, and we’ll work it out together."
+        "Tell me what you have in mind, however rough. We can talk it through over a meal or a call, and work out the light, the place and the plan together."
       ]
     },
     "investment": {
+      "_note": "Investment only, drafted from Shawn's interview (2026-11-30), awaiting approval. `statement` opens the page (a short line, a large heading with ==highlighted== words, a few lines); `photos` + `heading`, `lead`, `points` and `offer` sit beside the collage. In `offer`, ==words== light up while the 10% sticker is hovered. `messages` are the greeting's words, shown in the about section like every other tab.",
+      "statement": {
+        "heading": "Your photographs ==outlast== the food and the flowers",
+        "text": "The food gets eaten and the flowers wilt, but your photographs only get better with time. Every package comes with less posing, more living, and a friend in your corner from the first message to the final gallery."
+      },
+      "photos": [
+        "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548752/shawnys/clarence-daraelle/aaee4015-11cd-4691-b356-d335ba672059-rw-1920.jpg",
+        "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548756/shawnys/clarence-daraelle/9eed17a8-29b6-4b8d-861e-e09a03b7debc-rw-1920.jpg"
+      ],
+      "heading": "Less posing, more living",
+      "lead": "I want you to enjoy having your photographs taken, not just the photographs. So there’s less posing and more of what you’d do anyway: the laughing, the goofing about, the moments in between. On the day I’m the friend in your corner, so you can stop worrying about the timeline and be there for it.",
+      "points": [
+        {
+          "label": "Before you book",
+          "text": "Let’s meet over a meal. There’s always good food to be had, and I keep a list of where to eat next. If that doesn’t suit, a call works too."
+        },
+        {
+          "label": "More than the hours",
+          "text": "I prepare my gear, plan the timeline honestly with you so the day runs smoothly, and take my time editing every photograph afterwards."
+        }
+      ],
+      "offer": {
+        "label": "Two shoots, 10% off",
+        "text": "==Book a pre-wedding or family shoot together with your wedding day, and I take 10% off the two.=="
+      },
       "messages": [
-        "Plain prices, in Singapore dollars.",
-        "Half on confirmation, half a week after the shoot."
+        "Plain prices, in Singapore dollars, so you know where you stand before we talk.",
+        "Whichever package you choose, the care is the same: honest planning before the day, a friend in your corner on it, and unhurried editing after."
       ]
     },
     "faq": {
+      "heading": "Good questions, plain answers",
       "messages": [
-        "The things people usually ask me.",
-        "If yours isn’t here, just ask."
+        "The things people usually ask me: how long it takes, what you receive and how payment works.",
+        "If yours isn’t here, just ask. I’d rather you know than wonder."
       ]
     }
   },
@@ -80,10 +111,7 @@
     "family": "Tell me who’s coming and where you’d like to be. I’ll suggest a time with good light.",
     "events": "Send me the run sheet, or just the date and the venue, and I’ll come back with a quote that fits.",
     "others": "Tell me the idea, however rough. I’ll come back with how I’d shoot it and what it would cost.",
-    "investment": {
-      "heading": "when you book a wedding day and a pre‑wedding together.",
-      "text": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion."
-    },
+    "investment": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion.",
     "faq": "Still have a question, or a day that doesn’t fit these packages? Ask me directly.",
     "album": "Like what you see here? Tell me about your day and I’ll tell you how I’d photograph it."
   },
@@ -133,7 +161,7 @@
       "extraHour": 250
     },
     "preWedding": {
-      "label": "Pre-wedding / Maternity",
+      "label": "Pre-wedding / Family",
       "packages": [
         {
           "hours": 5,
@@ -160,51 +188,67 @@
       "extraHour": 250
     },
     "cards": {
-      "_note": "The Investment page: one card per kind of shoot (Shawn, 2026-11-30), a photo on one half and the words on the other. `tiers` names the price list in `pricing` it shows. Names are Claude's proposals; `includes` lists only what Shawn confirmed (planning call, timeline help, online gallery, printing rights) plus facts already on the site. `photo` null shows a print until one is chosen.",
+      "_note": "The Investment page: one card per kind of shoot (Shawn, 2026-11-30), a photo on one half and the words on the other. `tiers` names the price list in `pricing` it shows. Names are Claude's proposals; `includes` (shared by every card, shown once above them) lists only what Shawn confirmed (planning call, timeline help, online gallery, printing rights) plus facts already on the site. `photo` null shows a print until one is chosen. `layout: \"panel\"` sets a card's words on a coloured panel laid over its photo (Golden Hour).",
+      "includes": [
+        {
+          "icon": "meal",
+          "title": "A meet-up",
+          "text": "We meet over a meal before you book, or talk it through on a call."
+        },
+        {
+          "icon": "timeline",
+          "title": "Timeline planning",
+          "text": "I’ll plan your day honestly with you, around the light and the moments that matter."
+        },
+        {
+          "icon": "vendors",
+          "title": "Vendor coordination",
+          "text": "I’ll sync with your planner and venue, so you never have to play middleman."
+        },
+        {
+          "icon": "edit",
+          "title": "Every photograph edited",
+          "text": "Each one edited with care and delivered as a high-resolution JPEG."
+        },
+        {
+          "icon": "gallery",
+          "title": "A private online gallery",
+          "text": "All your photographs together in one private place online."
+        },
+        {
+          "icon": "print",
+          "title": "Printing rights",
+          "text": "Print the ones you love, for your home and your family."
+        }
+      ],
       "items": [
         {
           "tiers": "wedding",
           "kind": "Wedding day",
           "name": "The Whole Story",
           "description": "From getting ready to the last dance, or just the part of the day that matters most to you. Choose the hours, and I’ll help you spend them well.",
-          "photo": "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548760/shawnys/brinston-chrestella/554f97af-e90c-48d8-860c-521407919cc5-rw-1920.jpg",
-          "includes": [
-            "A planning call before the day",
-            "Help planning your photography timeline",
-            "Every photograph edited, delivered as high-resolution JPEGs",
-            "A private online gallery",
-            "Personal printing rights"
-          ]
+          "photo": "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548760/shawnys/brinston-chrestella/554f97af-e90c-48d8-860c-521407919cc5-rw-1920.jpg"
         },
         {
           "tiers": "preWedding",
-          "kind": "Pre-wedding and maternity",
+          "kind": "Pre-wedding and family",
           "name": "Golden Hour",
-          "description": "A slower shoot at one to four places that mean something to you, timed for the softest light of the day. Maternity sessions work the same way.",
+          "description": "A slower shoot at one to four places that mean something to you, timed for the softest light of the day. Less posing, more doing: walk, dance, be a bit silly, and I’ll catch what happens in between. Family sessions work the same way.",
           "photo": "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548744/shawnys/clarence-daraelle/15d33a42-b4a7-48c7-9806-9d0624356804-rw-1920.jpg",
-          "includes": [
-            "A planning call before the shoot",
-            "Help planning where to go and when",
-            "Every photograph edited, delivered as high-resolution JPEGs",
-            "A private online gallery",
-            "Personal printing rights"
-          ]
+          "layout": "panel"
         },
         {
           "tiers": "events",
           "kind": "Events",
           "name": "Run of Show",
           "description": "Launches, dinners and celebrations, covered by someone who works in events by day. I shoot to your run sheet and stay out of the way.",
-          "photo": null,
-          "includes": [
-            "A planning call before the event",
-            "Help planning the timeline around your run sheet",
-            "Every photograph edited, delivered as high-resolution JPEGs",
-            "A private online gallery",
-            "Personal printing rights"
-          ]
+          "photo": null
         }
-      ]
+      ],
+      "includesHead": {
+        "kicker": "Every package includes",
+        "heading": "The good stuff, every time"
+      }
     },
     "bundle": {
       "_note": "A wedding day and a pre-wedding booked together: `discount` percent off the two (Shawn, 2026-11-13). `pairs` are the examples shown, wedding hours with pre-wedding hours; any pairing gets the discount.",
@@ -223,7 +267,8 @@
           6,
           1.5
         ]
-      ]
+      ],
+      "line": "Book a wedding day and a pre‑wedding together"
     },
     "events": {
       "_note": "Sample ladder for Singapore events (2026-11-12), about $180 an hour on average: $200/h at 2 h down to $170/h at 6 h. To confirm.",

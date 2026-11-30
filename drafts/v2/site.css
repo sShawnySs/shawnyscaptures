@@ -117,10 +117,9 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
 .tab-body > h1:not(.visually-hidden) { max-width: 24ch; margin-bottom: var(--space-7); }
 
 /* the kinds within a category: links that jump down the page, then a ruled heading over each group */
-/* the kinds within a category: links that jump down the page, set on the right like the bar's links */
+/* the kinds within a category: links that jump down the page, set on the right like the bar's links (no hairline
+   leading in to them since 2026-11-30, Shawn: the group heading's rule under them is the only line) */
 .jump { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-1); }
-/* a hairline leading in to them, as the bar's rule leads to its links */
-.jump::before { content: ''; flex: 1; min-width: var(--space-5); height: 1px; background: var(--rule-dark); }
 .jump button { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap;
   font: 500 var(--fs-pill)/1 var(--font-body); color: var(--ink); }
 .jump button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 1px; background: currentColor;
@@ -179,6 +178,48 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
    body face, the hour options between hairlines, what's included with the brand's rays as bullets, then Enquire. */
 .investment { display: grid; gap: var(--space-9); }
 .investment > p { max-width: var(--measure); }
+/* Investment's introduction: an oval photograph laid over a tall one, the sale sticker in the free corner under the
+   oval, just over the tall one's edge, the words beside them (under them on a phone). */
+.about[hidden] { display: none; }
+.fit { display: grid; gap: var(--space-8); align-items: center; padding-block: 0 var(--space-9); }
+.fit-pics { position: relative; width: min(100%, 460px); aspect-ratio: 23 / 25; }
+.fit-pics img { width: 100%; height: 100%; object-fit: cover; }
+.fit-tall { position: absolute; right: 0; bottom: 0; width: 66%; height: 86%; overflow: hidden; background: var(--paper-deep); }
+.fit-oval { position: absolute; left: 0; top: 0; width: 44%; height: 66%; overflow: hidden; border-radius: 50%;
+  background: var(--paper-deep); outline: 1px solid var(--ink); outline-offset: -1px; }
+.fit-text h2 { margin-bottom: var(--space-4); text-wrap: balance; }
+.fit-lead, .fit-point dd { max-width: 60ch; font: 400 var(--fs-body)/var(--lh-body) var(--font-body); }
+.fit-points { display: grid; gap: var(--space-5); margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.fit-point dt { margin-bottom: var(--space-1); font: 500 var(--fs-caption)/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+
+/* Highlighter marks: Honey behind ink (8:1). In the statement they stay on; in the offer they sweep in while the
+   10% sticker is hovered, so the sticker points at the words it stands for. */
+mark.hl { color: inherit; background: linear-gradient(color-mix(in srgb, var(--honey) 55%, var(--paper)), color-mix(in srgb, var(--honey) 55%, var(--paper))) 0 88% / 100% 0.42em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: .06em; }
+.fit-offer mark.hl { background-size: 0% 100%; background-position: 0 0; background-color: transparent;
+  background-image: linear-gradient(var(--honey), var(--honey)); transition: background-size 500ms var(--ease-out); }
+.fit:has(.sticker:hover) .fit-offer mark.hl { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { .fit-offer mark.hl { transition: none; } }
+
+/* The statement that opens Investment: a short line, a large heading with a highlighted word, a few lines. Centred. */
+.said { display: grid; justify-items: center; text-align: center; padding-block: calc(var(--nav-h) + var(--space-8)) var(--space-9); }   /* first on Investment: clears the bar */
+.said-kicker { margin-bottom: var(--space-4); font: 500 var(--fs-small)/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); }
+.said h2 { max-width: 16ch; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.said-text { max-width: 54ch; margin-top: var(--space-6); font: 400 var(--fs-lede)/1.6 var(--font-body); text-wrap: pretty; }
+@media (min-width: 900px) { .fit { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-9); } }
+
+/* The sale sticker: Terracotta print, every word in white (5.5:1; Honey would be 2.3:1 on it). The rim turns once a
+   minute (site.js); it holds still under reduced motion. On hover the sticker lifts a little. */
+.sticker { position: absolute; left: -2%; bottom: -3%; width: clamp(150px, 40%, 196px); transform: rotate(-8deg);
+  transition: transform 500ms var(--ease-out), filter 500ms var(--ease-out); filter: drop-shadow(0 3px 5px rgb(0 0 0 / .22)); }
+.sticker:hover { transform: rotate(-8deg) translateY(-4px) scale(1.03); filter: drop-shadow(0 10px 14px rgb(0 0 0 / .24)); }
+.sticker svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st-edge { fill: #FFF; stroke: #FFF; stroke-width: 14; stroke-linejoin: round; }
+.st-print { fill: var(--terracotta); }
+.st-ring text { fill: var(--on-dark); font: 500 10.5px var(--font-body); letter-spacing: .1em; }
+.st-fig { fill: var(--on-dark); font: 400 40px var(--font-display); letter-spacing: -.01em; }
+.st-off { fill: var(--on-dark); font: 400 19px var(--font-display); }
+@media (prefers-reduced-motion: reduce) { .sticker, .sticker:hover { transition: none; transform: rotate(-8deg); } }
 .pkg { display: grid; gap: var(--space-6); }
 .pkg-pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0; background: var(--paper-deep); }
 .pkg-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -193,13 +234,51 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
 .pkg-tiers td { font-size: var(--fs-small); }
 .pkg-tiers .price { width: 5em; padding-right: 0; text-align: right; font: 400 var(--fs-h3)/1.3 var(--font-display); }
 .pkg-body > .small { margin-top: var(--space-3); }
-.pkg-inc-head { margin: var(--space-6) 0 var(--space-3); font: 500 var(--fs-caption)/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
-.pkg-inc { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
+.pkg-inc { display: grid; gap: var(--space-2); }
+/* what every package includes, said once before the cards */
+/* What every package includes: a full-width band of the brand's Oat (#EFE6CC), the calm second ground. An italic
+   line, a large heading in the display face, sentence case, then the six items in a grid divided by 1 px lines,
+   each a title in capitals and one sentence of about the same length. Ink on Oat is 13:1. */
+.inc { margin-inline: calc(50% - 50vw); padding: var(--space-9) var(--page-pad); background: #EFE6CC; color: var(--ink); text-align: center; }
+.inc-in { max-width: 1120px; margin-inline: auto; }
+.inc-kicker { font: italic 400 var(--fs-h2)/1.2 var(--font-display); }
+.inc h2 { max-width: 18ch; margin: var(--space-2) auto var(--space-8); font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem); line-height: 1.1;
+  letter-spacing: -0.015em; text-wrap: balance; }
+.inc-list { display: grid; border-top: 1px solid var(--rule-dark); }
+.inc-list li { position: relative; overflow: hidden; padding: var(--space-6) var(--space-4); border-bottom: 1px solid var(--rule-dark); }
+.inc-list h3, .inc-list p { position: relative; }   /* the words over the icon */
+/* the icon: solid, 160 px, pushed past the cell's bottom-right corner and cut off by it, Oat 6% deeper (decoration only) */
+.inc-ic { position: absolute; right: -36px; bottom: -44px; width: 160px; height: 160px; transform: rotate(-10deg);
+  --cut: #EFE6CC; color: color-mix(in srgb, var(--ink) 6%, #EFE6CC); pointer-events: none; }
+.inc-list h3 { margin-bottom: var(--space-2); font: 500 var(--fs-small)/1.4 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.inc-list p { max-width: 30ch; margin-inline: auto; font: 400 var(--fs-body)/var(--lh-body) var(--font-body); text-wrap: pretty; }
+@media (min-width: 768px) {
+  .inc { padding-block: var(--space-10); }
+  .inc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inc-list li { padding: var(--space-7) var(--space-6); }
+  .inc-list li:nth-child(odd) { border-right: 1px solid var(--rule-dark); }
+}
+@media (min-width: 1100px) {
+  .inc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inc-list li:nth-child(odd) { border-right: 0; }
+  .inc-list li:not(:nth-child(3n)) { border-right: 1px solid var(--rule-dark); }
+  .inc-list { border: 1px solid var(--rule-dark); border-bottom: 0; }   /* closed on all four sides */
+  .inc-list li { padding-block: var(--space-8); }
+}
 .pkg-inc li { position: relative; padding-left: 26px; font-size: var(--fs-body); line-height: var(--lh-body); }
 .pkg-inc li::before { content: ''; position: absolute; left: 0; top: .5em; width: 16px; height: 7px;
   background: url(../../public/assets/rays-golden-hour.svg) center / contain no-repeat; }   /* the rays, as the brand uses them for bullets */
+/* Golden Hour, the playful one: its words on a pale Honey panel laid over the photograph. Ink on the panel is 14:1, the quiet ink 5.6:1, the button's type 5.5:1. */
+.pkg-body > .pill { margin-top: var(--space-6); }
+.pkg-panel .pkg-body { position: relative; z-index: 1; margin: calc(var(--space-7) * -1) var(--space-4) 0; padding: var(--space-7) var(--space-5) var(--space-6);
+  background: color-mix(in srgb, var(--honey) 20%, var(--paper)); }
+.pkg-panel .pkg-tiers tr { border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 @media (min-width: 900px) {
   .pkg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: stretch; }
+  /* the photo runs past the panel top and bottom by 80 px, so it always stands taller than the words */
+  .pkg-panel { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; align-items: center; }
+  .pkg-panel .pkg-pic { grid-column: 7 / -1; grid-row: 1; align-self: stretch; min-height: 0; }
+  .pkg-panel .pkg-body { grid-column: 1 / 9; grid-row: 1; margin: var(--space-9) 0; padding: var(--space-8) var(--space-7); }
   .pkg-pic { aspect-ratio: auto; min-height: 560px; }
   .pkg-body { align-self: center; padding-block: var(--space-6); }
 }
@@ -278,14 +357,15 @@ form.enquiry [aria-invalid='true'] { border-color: var(--terracotta); }
 /* ---------- closing box + footer ---------- */
 .closing { padding-bottom: 0; }
 .closing[hidden] { display: none; }
-.closing-box { display: grid; gap: var(--space-5); padding: var(--space-3); border-radius: var(--radius-panel); background: var(--dark); color: var(--on-dark); }
-.closing-text { padding: var(--space-5) var(--space-4) var(--space-4); align-self: center; }
-.closing-text h2 { max-width: 22ch; }
-/* Rates: the offer, large, in Honey (the brand's accent for type on dark grounds, 8:1 here) */
-.closing-offer { margin: 0 0 var(--space-3) !important; font: 400 var(--fs-mega)/var(--lh-mega) var(--font-display); letter-spacing: var(--track-mega); color: var(--honey) !important; }
-.closing-text p { margin: var(--space-4) 0 var(--space-6); max-width: 44ch; color: var(--on-dark-quiet); }
-.closing-box :focus-visible { outline-color: var(--on-dark); }
-@media (min-width: 768px) { .closing-text { padding: var(--space-8) var(--space-7); } }   /* the words alone on the dark card, no print beside them */
+/* "Have a date?" (Shawn, 2026-11-30): a full-width band in the style of "What every package includes" (.inc), not a
+   dark card: Oat edge to edge, centred, the heading in the band's large capitals with the Honey offset, then the
+   page's line and Enquire. Ink on Oat is 13:1, Ink Quiet 5.3:1. */
+.closing-box { margin-inline: calc(50% - 50vw); padding: var(--space-9) var(--page-pad); background: #EFE6CC; color: var(--ink); text-align: center; }
+.closing-text { max-width: 1120px; margin-inline: auto; }
+.closing-text h2 { max-width: 18ch; margin-inline: auto; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); line-height: 1.05;
+  letter-spacing: -0.015em; text-wrap: balance; }
+.closing-text p { margin: var(--space-6) auto var(--space-7); max-width: 54ch; color: var(--ink-quiet); text-wrap: pretty; }
+@media (min-width: 768px) { .closing-box { padding-block: var(--space-10); } }
 .site-footer { margin-top: var(--space-11); border-top: 1px solid var(--line); }
 .band { display: grid; gap: var(--space-6); padding-block: var(--space-8) var(--space-9); }
 .lets { display: flex; align-items: baseline; gap: var(--space-3); color: var(--terracotta);
