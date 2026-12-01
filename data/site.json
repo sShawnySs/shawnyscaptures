@@ -29,9 +29,13 @@
     }
   ],
   "about": {
-    "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab. `heading` replaces the greeting on that tab (Weddings keeps “Hello, I’m Shawn!”); Investment has no about section.",
+    "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab. `heading` replaces the greeting on that tab (Weddings keeps “Hello, I’m Shawn!”); Rates has no about section; `weddings.statement` opens Weddings above the greeting.",
     "image": "../../public/photos/about/portrait.webp",
     "weddings": {
+      "statement": {
+        "heading": "Remember how the day ==felt==, not just how it looked",
+        "text": "I document your wedding as it happens: the nerves before the march-in, the speeches, the laughter at the end of the night. No stiff poses, just you two, with a friend behind the camera who knows when to step in and when to step back."
+      },
       "face": true,
       "messages": [
         "I’ve loved photography for over 15 years, and shot weddings for the last three, including as part of the senior team at [iki](https://www.helloikicompany.com/).",
@@ -64,11 +68,11 @@
         "Tell me what you have in mind, however rough. We can talk it through over a meal or a call, and work out the light, the place and the plan together."
       ]
     },
-    "investment": {
-      "_note": "Investment only, drafted from Shawn's interview (2026-11-30), awaiting approval. `statement` opens the page (a short line, a large heading with ==highlighted== words, a few lines); `photos` + `heading`, `lead`, `points` and `offer` sit beside the collage. In `offer`, ==words== light up while the 10% sticker is hovered. `messages` are the greeting's words, shown in the about section like every other tab.",
+    "rates": {
+      "_note": "Rates only, drafted from Shawn's interview (2026-11-30), awaiting approval. `statement` opens the page (a short line, a large heading with ==highlighted== words, a few lines); `photos` + `heading`, `lead`, `points` and `offer` sit beside the collage. In `offer`, ==words== light up while the 10% sticker is hovered. `messages` are the greeting's words, shown in the about section like every other tab.",
       "statement": {
         "heading": "Your photographs ==outlast== the food and the flowers",
-        "text": "The food gets eaten and the flowers wilt, but your photographs only get better with time. Every package comes with less posing, more living, and a friend in your corner from the first message to the final gallery."
+        "text": "The food gets eaten and the flowers wilt, but your photographs only gain value with time. That’s why I see them as an investment, not an expense. Every package comes with less posing, more living, and a friend in your corner from the first message to the final gallery."
       },
       "photos": [
         "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548752/shawnys/clarence-daraelle/aaee4015-11cd-4691-b356-d335ba672059-rw-1920.jpg",
@@ -111,7 +115,7 @@
     "family": "Tell me who’s coming and where you’d like to be. I’ll suggest a time with good light.",
     "events": "Send me the run sheet, or just the date and the venue, and I’ll come back with a quote that fits.",
     "others": "Tell me the idea, however rough. I’ll come back with how I’d shoot it and what it would cost.",
-    "investment": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion.",
+    "rates": "No package that fits your plans? I’m flexible, and happy to tailor one to your occasion.",
     "faq": "Still have a question, or a day that doesn’t fit these packages? Ask me directly.",
     "album": "Like what you see here? Tell me about your day and I’ll tell you how I’d photograph it."
   },

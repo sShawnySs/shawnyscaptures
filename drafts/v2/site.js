@@ -1,6 +1,6 @@
 // Shawnys Captures draft v0.3. One page, hash routes, everything drawn from data/site.json.
 //   #/                       the opening photograph, then the tab bar with the first tab open
-//   #/weddings · #/family · #/events · #/others · #/investment · #/faq   (#/rates still opens Investment)     the tabs (the page stays put, the tab changes)
+//   #/weddings · #/family · #/events · #/others · #/rates · #/faq   (#/investment still opens Rates)     the tabs (the page stays put, the tab changes)
 //   #/album/<slug>           an album              #/enquire     the enquiry form
 import { mountHero, mountIntro, trio, sized } from './landing.js';
 import { mountLight } from './light.js';
@@ -28,7 +28,7 @@ const printFor = (slug) => PRINTS[Math.max(0, TABS.findIndex((t) => t.slug === s
 
 // ---------------------------------------------------------------- tabs
 // The tab links are in index.html (they work before any data arrives). Categories added to site.json later join them.
-const TABS = [...categories.map((c) => ({ slug: c.slug, label: c.label, cat: c })), { slug: 'investment', label: 'Investment' }, { slug: 'faq', label: 'FAQ' }];
+const TABS = [...categories.map((c) => ({ slug: c.slug, label: c.label, cat: c })), { slug: 'rates', label: 'Rates' }, { slug: 'faq', label: 'FAQ' }];
 for (const c of categories) if (!$(`#tabs a[href="#/${c.slug}"]`))
   $('#tabs a[href="#/faq"]').parentElement.insertAdjacentHTML('beforebegin', `<li><a class="tab" href="#/${esc(c.slug)}">${esc(c.label)}</a></li>`);
 mountLight($('#light'), '../../public/textures/print-glow.webp');
@@ -108,10 +108,18 @@ function sticker(b) {
       <text class="st-fig" y="6" text-anchor="middle">${b.discount}%</text><text class="st-off" y="30" text-anchor="middle">off</text>
     </svg></div>`;
 }
-// Investment opens on its own introduction instead of the greeting: two photographs (an oval laid over a tall print)
-// with the sticker pressed onto the corner, beside a heading, a line in capitals and the words. about.investment
+// Rates opens on its own introduction instead of the greeting: two photographs (an oval laid over a tall print)
+// with the sticker pressed onto the corner, beside a heading, a line in capitals and the words. about.rates
+// On Weddings a statement of its own (about.weddings.statement) opens the tab, with an Enquire button, above the about section.
+function drawSaidTop(slug) {
+  const el = $('#saidTop'), st = (about.weddings || {}).statement || {};
+  el.hidden = slug !== 'weddings' || !st.heading; if (el.hidden) return;
+  const hl = (t) => esc(t || '').replace(/==([^=]+)==/g, '<mark class="hl">$1</mark>');
+  el.innerHTML = `<h2 id="said-head-top">${hl(st.heading)}</h2>${st.text ? `<p class="said-text">${esc(st.text)}</p>` : ''}
+    <div class="said-cta"><a class="pill primary large" href="#/enquire">Enquire</a></div>`;
+}
 function drawFit() {
-  const a = about.investment || {}, st = a.statement || {}, [oval, tall] = a.photos || [];
+  const a = about.rates || {}, st = a.statement || {}, [oval, tall] = a.photos || [];
   const img = (u, w) => (u ? `<img src="${esc(sized(u, w))}" alt="" loading="lazy" decoding="async">` : '');
   const hl = (t) => esc(t || '').replace(/==([^=]+)==/g, '<mark class="hl">$1</mark>');   // ==words== are highlighted
   const point = (p, cls = '') => `<div class="fit-point${cls}"><dt>${esc(p.label)}</dt><dd>${hl(p.text)}</dd></div>`;
@@ -164,7 +172,7 @@ function drawInvestment() {
       </div></article>`;
   };
   return drawFit() + `<section class="container bleed tab-body investment">
-    <h1 class="visually-hidden">The investment</h1>
+    <h1 class="visually-hidden">Rates</h1>
     ${pricing.cards?.includes ? `<section class="inc" aria-labelledby="inc-head"><div class="inc-in">
       <p class="inc-kicker">${esc(pricing.cards.includesHead?.kicker || '')}</p>
       <h2 id="inc-head">${esc(pricing.cards.includesHead?.heading || 'Every package includes')}</h2>
@@ -186,7 +194,7 @@ const FAQ = [
 const drawFaq = () => `<section class="container bleed tab-body"><h1 class="visually-hidden">${count(FAQ.length)} questions, answered plainly</h1>
   <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p class="quiet">${esc(a)}</p></details>`).join('')}</div></section>`;
 
-// ---------------------------------------------------------------- reviews: clients' own words (Weddings and Investment)
+// ---------------------------------------------------------------- reviews: clients' own words (Weddings and Rates)
 // A short pull-out from each, with the whole review a click away when there is more. Kept exactly as written.
 function drawReviews() {
   const list = DATA.reviews?.items || []; if (!list.length) return '';
@@ -291,7 +299,7 @@ addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- footer + router
 // The footer, as the design portfolio's: lower-case text links, ↗ on those that leave the site.
 const DESIGN = 'https://shawn-sim-designs.vercel.app/';
-$('#footLinks').innerHTML = [['investment', '#/investment'], ['faq', '#/faq'], ['enquire', '#/enquire'],
+$('#footLinks').innerHTML = [['rates', '#/rates'], ['faq', '#/faq'], ['enquire', '#/enquire'],
   ['email', 'mailto:' + site.email, 'mail'], ['instagram', site.instagram, 'out'], ['design work', DESIGN, 'out']]
   .map(([label, href, kind]) => `<li><a href="${esc(href)}"${kind === 'out' ? ' target="_blank" rel="noopener"' : ''}>${kind ? '<span aria-hidden="true">↗︎&#8239;</span>' : ''}${esc(label)}${kind === 'out' ? '<span class="visually-hidden"> (opens in a new tab)</span>' : ''}</a></li>`).join('');
 // "let's ...": types each phrase, holds it, takes it back and types the next; pauses while the footer is off screen.
@@ -325,7 +333,7 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 let barT = -1, barTick = false, peeked = false;
 [...$('#tabs').children].forEach((li, i) => li.style.setProperty('--i', i));
 // --tabs-w: how wide the categories are when open; --lead, --trail: on a phone, how far they start and end inside
-// the top layer (the logo, and Investment with Enquire) that they slide under
+// the top layer (the logo, and Rates with Enquire) that they slide under
 const measureTabs = () => { tabsWrap.style.setProperty('--tabs-w', $('#tabs').scrollWidth + 'px');
   bar.style.setProperty('--lead', $('.bar-logo').offsetWidth + 'px'); bar.style.setProperty('--trail', $('.bar-end').offsetWidth + 'px'); };
 // which sides have categories out of sight (the fade on a desktop, the shade on a phone)
@@ -383,13 +391,13 @@ function slideshow(tile) {
 let prevView = null;
 function route() {
   let [, a = '', b = ''] = location.hash.match(/^#\/([^/]*)\/?(.*)$/) || [];
-  if (a === 'rates') { a = 'investment'; history.replaceState(null, '', '#/investment'); }   // the page's old name
+  if (a === 'investment') { a = 'rates'; history.replaceState(null, '', '#/rates'); }   // its name for a while (Nov 2026)
   const tab = TABS.find((t) => t.slug === a) || (!a || a === 'about' ? TABS[0] : null);
   const album = a === 'album' && albums.find((x) => x.slug === decodeURIComponent(b));
   let view = 'notice', title = 'Not found';
-  if (tab) { view = 'home'; title = tab.label; drawAbout(tab.slug); $('#about').hidden = tab.slug === 'investment';   // on every tab but Investment, between the opening photograph and the content (2026-11-30)
-    content.innerHTML = (tab.cat ? drawCategory(tab.cat) : tab.slug === 'investment' ? drawInvestment() : drawFaq())
-      + (['weddings', 'investment'].includes(tab.slug) ? drawReviews() : ''); shape();
+  if (tab) { view = 'home'; title = tab.label; drawAbout(tab.slug); drawSaidTop(tab.slug); $('#about').hidden = tab.slug === 'rates';   // on every tab but Rates, between the opening photograph and the content (2026-11-30)
+    content.innerHTML = (tab.cat ? drawCategory(tab.cat) : tab.slug === 'rates' ? drawInvestment() : drawFaq())
+      + (['weddings', 'rates'].includes(tab.slug) ? drawReviews() : ''); shape();
     content.querySelectorAll('.tile[data-slug]').forEach(slideshow); }
   else if (album) { view = 'album'; title = album.title; drawAlbum(album); }
   else if (a === 'enquire') { view = 'enquire'; title = 'Enquire'; drawEnquire(); }

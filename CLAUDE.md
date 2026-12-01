@@ -17,12 +17,12 @@ https://shawnyscaptures.myportfolio.com/. Sibling of the design portfolio at
   photograph to full screen. Per album in `site.json`: `trio` (first, main, last
   photographs). The page stacks them in a column when most are landscape and sets them in a row when most are
   upright; `layout: "column" | "row"` on an album forces one; on a phone (under 600 px) every page uses the column (`landing.js` + `landing.css`),
-  then the bar: on the full-screen photograph it is a transparent strip (logo, Investment, Enquire); as the photograph scrolls
+  then the bar: on the full-screen photograph it is a transparent strip (logo, Rates, Enquire); as the photograph scrolls
   away it turns into the paper tab bar that sticks to the top, its type inverting and the categories opening (Weddings,
-  Family, Events, Others, FAQ: `#/weddings` ... `#/faq`; Investment and Enquire stay pinned at the right, and on a phone the
+  Family, Events, Others, FAQ: `#/weddings` ... `#/faq`; Rates and Enquire stay pinned at the right, and on a phone the
   categories scroll sideways underneath a frosted, shaded top layer of the logo and the two links). Album boxes show their name and a short slideshow only on hover;
   a small about section (the greeting “Hello, I’m Shawn!” and the tab's words in the body face; Shawn's portrait beside them on Weddings only, `"face": true`: `about` in `site.json`), and the tab's
-  content (a wall of album boxes, the Investment page, or the FAQ), on Weddings and Investment the clients' reviews (`reviews` in `site.json`), then a dark card whose line follows the page; on Investment it leads with the wedding + pre-wedding offer ("10% off" in Honey, from `pricing.bundle.discount`) (`closing` in `site.json`). Investment (`#/investment`, was Rates; `#/rates` still opens it): one card per kind of shoot from `pricing.cards`, a photo
+  content (a wall of album boxes, the Rates page, or the FAQ), on Weddings and Rates the clients' reviews (`reviews` in `site.json`), then a dark card whose line follows the page (`closing` in `site.json`). Weddings opens with its own statement and an Enquire button (`about.weddings.statement`); Rates opens with a statement, a photo collage with the 10% sticker (`pricing.bundle`), an Oat "every package includes" band and the package cards. Rates (`#/rates`; it was called Investment for a while and `#/investment` still opens it; its copy frames photographs as an investment): one card per kind of shoot from `pricing.cards`, a photo
   on one half and the name, "from" price, description, hour options and what's included on the other. `#/album/<slug>` and `#/enquire` are separate views
   under the same bar. `index.html` + `site.js` + `site.css` hold all of it; `base.css` holds the tokens
   (bright neutral white, Wittgenstein, the design portfolio's spacing and radii). `concepts/a|b|c.html` are the

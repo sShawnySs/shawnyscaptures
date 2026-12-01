@@ -203,6 +203,9 @@ mark.hl { color: inherit; background: linear-gradient(color-mix(in srgb, var(--h
 
 /* The statement that opens Investment: a short line, a large heading with a highlighted word, a few lines. Centred. */
 .said { display: grid; justify-items: center; text-align: center; padding-block: calc(var(--nav-h) + var(--space-8)) var(--space-9); }   /* first on Investment: clears the bar */
+.said[hidden] { display: none; }
+.said-cta { margin-top: var(--space-6); }
+.said:not([hidden]) + .about { padding-top: 0; }   /* the statement already clears the bar */
 .said-kicker { margin-bottom: var(--space-4); font: 500 var(--fs-small)/1.4 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--terracotta); }
 .said h2 { max-width: 16ch; font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
 .said-text { max-width: 54ch; margin-top: var(--space-6); font: 400 var(--fs-lede)/1.6 var(--font-body); text-wrap: pretty; }

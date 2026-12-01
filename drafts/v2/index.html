@@ -19,7 +19,7 @@
 </head>
 <body>
 <!-- The bar. On the opening it is the strip across the full-screen photograph: transparent, pale type, only
-     Investment and Enquire. As the photograph scrolls away it turns into the tab bar (paper, dark type, the categories
+     Rates and Enquire. As the photograph scrolls away it turns into the tab bar (paper, dark type, the categories
      opening up) and stays at the top from there on. site.js drives --bar from 0 (strip) to 1 (tab bar). -->
 <header class="bar" id="bar">
   <div class="container bleed">
@@ -33,7 +33,7 @@
       </ul></nav>
     </div>
     <div class="bar-end">
-      <a class="tab" href="#/investment">Investment</a>
+      <a class="tab" href="#/rates">Rates</a>
       <a class="tab ask" href="#/enquire">Enquire</a>
     </div>
   </div>
@@ -70,6 +70,8 @@
 </section>
 
 <main tabindex="-1">
+  <!-- Weddings only: its own selling point, with an Enquire button, ahead of the about section (site.js) -->
+  <section class="said container bleed" id="saidTop" aria-labelledby="said-head-top" hidden></section>
   <!-- always under the bar on the home tabs; the copy and the picture follow the open tab -->
   <section class="about container bleed" id="about" aria-label="About Shawn">
     <!-- Shawn's portrait, big enough to know him by, beside a greeting and the tab's words (set like a review) -->
