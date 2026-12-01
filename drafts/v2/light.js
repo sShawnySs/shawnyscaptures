@@ -1,7 +1,7 @@
 // The wall light: one abstract image (public/textures/print-glow.webp, an orange long exposure on white) drawn
 // on a fixed canvas behind the pages and kept moving the way the design portfolio's header moves: four
 // travelling sine waves, gently warped, bend the picture; the pointer stirs it (a twist and a push that ease
-// back). Here the waves move a photograph instead of a dither pattern, so nothing is pixelated.
+// back), and the whole picture drifts slowly round the screen. Here the waves move a photograph instead of a dither pattern, so nothing is pixelated.
 const VERT = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
 const FRAG = `precision mediump float;
 uniform sampler2D img; uniform vec2 res; uniform float t; uniform vec2 ptr; uniform float twist; uniform vec2 push; uniform float unit;
@@ -19,7 +19,11 @@ void main() {
   float a = twist * g; vec2 sp = ptr + mat2(cos(a), sin(a), -sin(a), cos(a)) * d - push * g;
   vec2 p = sp / unit;
   float w1 = wave(p, t), w2 = wave(p + vec2(3.7, 1.9), t * .8);
-  vec2 uv = sp / res + .075 * vec2(w1, w2);
+  // the whole picture drifts on a slow loop (about 52 s round), so the glow wanders across the screen instead of
+  // keeping to the right; past an edge the picture is mirrored, so it never smears
+  vec2 drift = vec2(.42 * sin(t * .02), .24 * cos(t * .02));
+  vec2 uv = sp / res + drift + .075 * vec2(w1, w2);
+  uv = 1. - abs(mod(uv, 2.) - 1.);
   vec3 c = texture2D(img, clamp(uv, .003, .997)).rgb;
   c = mix(c, vec3(.992, .992, .988), clamp(.16 * w1, 0., .2));   // the bands lift toward white as they pass
   gl_FragColor = vec4(c, 1.);
