@@ -49,9 +49,10 @@ https://shawnyscaptures.myportfolio.com/. Sibling of the design portfolio at
 - `node scripts/albums.mjs` opens the album manager at http://localhost:4342: add an album (title, category,
   type, venue, a photo folder such as `public/photos/<slug>` or a list of photo addresses), add photos to an
   existing album ("Add photos" on its row), remove one,
-  reorder, choose which show full-screen on the landing, and publish.
+  reorder, choose which show full-screen on the landing, star each album's top 3 ("Top 3" on its row: tap three photos in order,
+  first, main, last; they become `trio`, and the main one the cover), and publish.
 - The same from the command line: `node scripts/albums.mjs list | add | photos <slug> --photos <folder> |
-  remove <slug> | landing <slug> on|off | move <slug> <position>` (the options are at the top of the script).
+  remove <slug> | landing <slug> on|off | move <slug> <position> | top <slug> <n> <n> <n>` (the options are at the top of the script).
 - Each change backs up the previous file to `data/site.backup.json`.
 - Changes save only to `data/site.json` on this Mac. **Publish to the live site** (top of the manager, or
   `node scripts/albums.mjs publish`) commits that one file and pushes it to GitHub; once the repo is imported on

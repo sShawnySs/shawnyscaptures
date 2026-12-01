@@ -10,6 +10,8 @@
 //   node scripts/albums.mjs remove <slug>
 //   node scripts/albums.mjs landing <slug> on|off     show or hide it on the landing page
 //   node scripts/albums.mjs move <slug> <position>    1 = first
+//   node scripts/albums.mjs top <slug> <n> <n> <n>     the album's top 3 by photo number (1 = its first photo), in order:
+//        first, main, last. The landing page shows them; the main one becomes the cover. `top <slug> clear` undoes it.
 //   node scripts/albums.mjs cloud [<slug>]            copy an album's photos (or every album's) to Cloudinary
 //   node scripts/albums.mjs publish                   put the album changes on the live site (the Publish button)
 //
@@ -115,6 +117,17 @@ async function cloud(d, slug) {
   a.featured = (a.featured || []).map(swap); a.photos = a.photos.map(swap);
   return { album: a, moved: all.length };
 }
+/** The album's top 3, in order (first, main, last): the landing page's three, the main one as cover and hero.
+ *  An empty list clears them, and the site falls back to the cover and featured photos. */
+function top(d, slug, picks) {
+  const a = find(d, slug);
+  if (!picks.length) { delete a.trio; return a; }
+  picks.length === 3 || fail('Pick exactly three photos: first, main and last.');
+  new Set(picks).size === 3 || fail('Pick three different photos.');
+  picks.forEach((p) => a.photos.includes(p) || fail('That photo is not in this album.'));
+  a.trio = picks; a.cover = picks[1]; a.hero = picks[1]; a.featured = [picks[0], picks[2]];
+  return a;
+}
 // ---------------------------------------------------------------- publishing (data/site.json only)
 const git = (...a) => new Promise((done) => execFile('git', a, { cwd: ROOT }, (err, out, errOut) => done({ ok: !err, out: `${out}${errOut}`.trim() })));
 /** Album changes not yet on GitHub: an edited site.json, or an album commit made but not pushed. */
@@ -164,6 +177,11 @@ try {
   else if (cmd === 'remove') { const a = remove(d, args[0]); save(d); console.log(`Removed "${a.title}". Undo: cp data/site.backup.json data/site.json`); }
   else if (cmd === 'landing') { const a = landing(d, args[0], args[1] !== 'off'); save(d); console.log(`${a.title}: ${a.selected ? 'on' : 'off'} the landing page.`); }
   else if (cmd === 'move') { const a = move(d, args[0], Number(args[1]) || 1); save(d); console.log(`Moved "${a.title}" to position ${d.albums.indexOf(a) + 1}.`); }
+  else if (cmd === 'top') {
+    const a = find(d, args[0]);
+    const picks = args[1] === 'clear' ? [] : args.slice(1).map((n) => a.photos[Number(n) - 1] || fail(`There is no photo ${n} in ${a.title} (it has ${a.photos.length}).`));
+    top(d, a.slug, picks); save(d); console.log(picks.length ? `${a.title}: top 3 set (photos ${args.slice(1).join(', ')}).` : `${a.title}: top 3 cleared.`);
+  }
   else if (cmd === 'cloud') {
     // one album at a time, saving after each, so a stop halfway keeps what was already copied
     for (const a of args[0] ? [find(d, args[0])] : [...d.albums]) {
@@ -197,6 +215,7 @@ function serve() {
           else if (action === 'remove') remove(d, slug);
           else if (action === 'landing') landing(d, slug, !!o.on);
           else if (action === 'move') move(d, slug, o.position);
+          else if (action === 'top') { const a = top(d, slug, o.photos || []); note = a.trio ? `${a.title}: top 3 saved.` : `${a.title}: top 3 cleared.`; }
           else if (action === 'publish') { note = await publish(); return json(res, 200, { ...load(), note, unpublished: await unpublished() }); }
           else fail('Unknown action.');
           save(d); json(res, 200, { ...d, note, unpublished: true });
@@ -232,6 +251,12 @@ input,select,textarea{font:400 16px/1.4 inherit;padding:10px 12px;border:1px sol
 textarea{min-height:120px;font-size:14px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}.pub{display:grid;justify-items:end;gap:6px}
 .pub small{color:var(--quiet)}.pub small.due{color:var(--terracotta)}button:disabled{opacity:.45;cursor:default}#msg{min-height:24px;margin-top:16px;color:var(--terracotta)}
+.grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:4px 0 8px}
+.grid button{position:relative;padding:0;min-height:0;border-radius:8px;overflow:hidden;aspect-ratio:1;border:2px solid transparent;background:var(--deep)}
+.grid button img{width:100%;height:100%;object-fit:cover;display:block}
+.grid button.star{border-color:var(--terracotta)}
+.grid button b{position:absolute;top:6px;left:6px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--terracotta);color:var(--paper);font:600 13px/26px inherit;text-align:center}
+.pick{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pick p{font-size:14px}
 @media(max-width:640px){form{grid-template-columns:1fr}li{grid-template-columns:56px 1fr}li .row{grid-column:1/-1}}
 </style>
 <main>
@@ -256,23 +281,33 @@ const $=s=>document.querySelector(s),msg=$('#msg');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function post(body){const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json();if(!r.ok){msg.textContent=d.error;return null}return d}
-let open=null,last=null;
+let open=null,last=null,picking=null,picks=[];
+// a small square of each photo: Cloudinary makes one on request; other addresses are shown as they are
+const thumb=p=>/^https:\\/\\/res\\.cloudinary\\.com\\/[^/]+\\/image\\/upload\\/v\\d/.test(p)?p.replace('/upload/','/upload/f_auto,q_auto,c_fill,w_240,h_240/'):p;
 function draw(d){last=d;
   const pb=$('#pub'),pn=$('#pubNote');pb.disabled=!d.unpublished;pn.className=d.unpublished?'due':'';
   pn.textContent=d.unpublished?'You have changes that are not on the live site yet.':'Everything here is on the live site.';
   $('#cat').innerHTML=d.categories.map(c=>'<option value="'+c.slug+'">'+esc(c.label)+'</option>').join('');
   $('#list').innerHTML=d.albums.map((a,i)=>'<li><img src="'+esc(a.cover||'')+'" alt=""><div><strong>'+esc(a.title)+'</strong><small>'+esc(a.category)+' · '+esc(a.type)+' · '+(a.photos.length||a.count)+' photos'+(a.venue?' · '+esc(a.venue):'')+'</small></div><div class="row">'
     +'<button data-a="photos" data-s="'+a.slug+'" aria-expanded="'+(open===a.slug)+'">Add photos</button>'
+    +'<button data-a="top" data-s="'+a.slug+'" aria-expanded="'+(picking===a.slug)+'"'+(a.photos.length<3?' disabled':'')+'>'+(a.trio?.length===3?'★ Top 3':'☆ Top 3')+'</button>'
     +'<button data-a="landing" data-s="'+a.slug+'" class="'+(a.selected?'on':'')+'" aria-pressed="'+a.selected+'">'+(a.selected?'● On landing':'○ Landing')+'</button>'
     +'<button data-a="up" data-s="'+a.slug+'" data-p="'+i+'" aria-label="Move '+esc(a.title)+' up"'+(i?'':' disabled')+'>↑</button>'
     +'<button data-a="down" data-s="'+a.slug+'" data-p="'+(i+2)+'" aria-label="Move '+esc(a.title)+' down"'+(i<d.albums.length-1?'':' disabled')+'>↓</button>'
     +'<button data-a="remove" data-s="'+a.slug+'" data-t="'+esc(a.title)+'" class="danger">Remove</button></div>'
     +(open===a.slug?'<form class="more" data-s="'+a.slug+'"><label class="wide">Photos to add to '+esc(a.title)+' <span>a folder inside the project (e.g. public/photos/'+a.slug+'), or one photo address per line. Ones already in the album are skipped.</span><textarea name="photos" required></textarea></label>'
       +'<label class="row" style="display:flex"><input type="checkbox" name="replace" style="width:auto"> Replace the current set instead of adding to it</label><div style="text-align:right"><button class="primary">Add photos</button></div></form>':'')
+    +(picking===a.slug?'<div class="pick"><p>Tap three photos in order: first, main, last. The landing page shows them, and the main one becomes the cover. They save as soon as the third is picked.</p><button data-a="clear" data-s="'+a.slug+'">Clear</button></div>'
+      +'<div class="grid">'+a.photos.map((p,n)=>{const k=picks.indexOf(p);return '<button type="button" data-a="pick" data-s="'+a.slug+'" data-u="'+esc(p)+'" class="'+(k>=0?'star':'')+'" aria-pressed="'+(k>=0)+'" aria-label="Photo '+(n+1)+(k>=0?', top '+(k+1):'')+'"><img src="'+esc(thumb(p))+'" alt="" loading="lazy">'+(k>=0?'<b>★ '+(k+1)+'</b>':'')+'</button>'}).join('')+'</div>':'')
     +'</li>').join('')||'<li>No albums yet.</li>';
 }
 $('#list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const {a,s,p,t}=b.dataset;let d;
   if(a==='photos'){open=open===s?null:s;draw(last);if(open)$('form.more textarea').focus();return}
+  if(a==='top'){picking=picking===s?null:s;const al=last.albums.find(x=>x.slug===s);picks=picking?(al.trio||[]).filter(x=>al.photos.includes(x)):[];msg.textContent='';draw(last);return}
+  if(a==='pick'){const u=b.dataset.u,k=picks.indexOf(u);if(k>=0)picks.splice(k,1);else if(picks.length<3)picks.push(u);else{msg.textContent='Three are picked. Tap one of them to swap it out.';return}
+    if(picks.length===3&&k<0){d=await post({action:'top',slug:s,photos:picks});if(d){msg.textContent=d.note;draw(d)}return}
+    draw(last);msg.textContent=picks.length?picks.length+' of 3 picked.':'';return}
+  if(a==='clear'){picks=[];d=await post({action:'top',slug:s,photos:[]});if(d){msg.textContent=d.note;draw(d)}return}
   if(a==='remove'){if(!confirm('Remove "'+t+'" from the site? The photo files are not deleted.'))return;d=await post({action:'remove',slug:s});if(d)msg.textContent='Removed '+t+'.'}
   else if(a==='landing')d=await post({action:'landing',slug:s,on:!b.classList.contains('on')});
   else d=await post({action:'move',slug:s,position:+p});
