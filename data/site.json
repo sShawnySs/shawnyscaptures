@@ -29,7 +29,7 @@
     }
   ],
   "about": {
-    "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab. `heading` replaces the greeting on that tab (Weddings keeps “Hello, I’m Shawn!”); Rates has no about section; `weddings.statement` opens Weddings above the greeting.",
+    "_note": "The about section under the tab bar: Shawn's portrait, the greeting “Hello, I’m Shawn!”, then the tab's words. Each entry in `messages` is a short paragraph; [words](address) makes a link. Written from Shawn's answers (2026-11-12/13). `image`: the one photo of Shawn, used on every tab. `heading` replaces the greeting on that tab (Weddings keeps “Hello, I’m Shawn!”); Rates has no about section; `weddings.statement` opens Weddings above the greeting. `weddings.collage`: the tall photo beside the portrait on Weddings (the Rates collage layout, the portrait in the oval).",
     "image": "../../public/photos/about/portrait.webp",
     "weddings": {
       "statement": {
@@ -42,7 +42,8 @@
         "When I’m not behind a camera, I’m a [designer](https://shawn-sim-designs.vercel.app/). And I’m planning my own wedding too, so I know how much there is to think about.",
         "On the day I’m the one in sneakers, blending in and documenting moments, not poses. You’re not just hiring a vendor; you’re gaining a friend.",
         "If that speaks to you, [tell me about your day](#/enquire). We can meet for a coffee or a call first, no strings attached, and see if we’re a good fit."
-      ]
+      ],
+      "collage": "https://res.cloudinary.com/cwvqjkoe/image/upload/v1794548766/shawnys/reuben-tricia-wedding/f5b9da67-23c8-495d-b45a-c1e4a53db9fb-rwc-297x0x3274x2560x3274.jpg"
     },
     "family": {
       "heading": "Room to be yourselves",

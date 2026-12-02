@@ -53,7 +53,12 @@ function drawAbout(slug) {
   const html = ((about[slug] || about[TABS[0].slug] || {}).messages || []).map((m) => `<p>${link(m)}</p>`).join('');
   const face = !!(about[slug] || {}).face;   // the portrait only where a tab asks for it (Weddings)
   const hello = (about[slug] || {}).heading || 'Hello, I’m Shawn!';   // each tab's own title; Weddings keeps the greeting
-  const put = () => { $('#aboutHello').textContent = hello; $('#aboutText').innerHTML = html; $('#about').classList.toggle('no-face', !face); $('#about').classList.remove('swap'); };
+  // Weddings sets the portrait in the Rates collage: the portrait in the oval, over a tall wedding photograph
+  const tall = (about[slug] || {}).collage, pic = $('#aboutPic'), me = about.image ? `<img src="${esc(about.image)}" alt="Shawn Sim">` : '';
+  const put = () => { $('#aboutHello').textContent = hello; $('#aboutText').innerHTML = html; $('#about').classList.toggle('no-face', !face);
+    $('#about').classList.toggle('collage', !!tall);
+    pic.innerHTML = tall ? `<span class="fit-tall"><img src="${esc(sized(tall, 900))}" alt="" decoding="async"></span><span class="fit-oval">${me}</span>` : me;
+    $('#about').classList.remove('swap'); };
   if (first || reduce.matches) return put();
   $('#about').classList.add('swap'); setTimeout(put, 220);
 }
