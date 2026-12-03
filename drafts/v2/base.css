@@ -15,6 +15,7 @@
   --ember: #F26B2E;        /* the mark: progress, selection, focus on dark */
   --terracotta: #B0452A;   /* links and the primary button on paper (5.5:1) */
   --terracotta-deep: #963A23;
+  --terracotta-bright: #C05439; /* the Enquire pills on hover: 9% lighter (OKLCH), the most that keeps paper type at AA (4.5:1) */
   --honey: #E0A13A;        /* type accents on dark grounds only (brand) */
 
   --font-display: 'Wittgenstein', Georgia, serif;
@@ -85,6 +86,12 @@ h3 { font-size: var(--fs-h3); line-height: var(--lh-title); letter-spacing: var(
 .pill.primary { background: var(--terracotta); border-color: var(--terracotta); color: var(--paper); }
 .pill.primary:hover { background: var(--terracotta-deep); border-color: var(--terracotta-deep); }
 .pill.large { min-height: 46px; padding: 0 20px; font-size: var(--fs-small); }
+/* The magnetic Enquire pills (magnet.js) move on a spring in script, so the transform takes no transition. */
+/* On hover they brighten rather than darken, and glow softly: a terracotta halo that fades in round the pill. */
+.pill.magnet { transition: background-color 250ms var(--ease), border-color 250ms var(--ease), color 250ms var(--ease), box-shadow 500ms var(--ease); will-change: transform; }
+a.pill.primary[href="#/enquire"]:hover { background: var(--terracotta-bright); border-color: var(--terracotta-bright); }
+.pill.magnet:hover { box-shadow: 0 0 24px 2px color-mix(in srgb, var(--terracotta) 40%, transparent); }
+.magnet-label { display: inline-flex; align-items: center; gap: inherit; }
 .pill .ic { transition: transform 300ms var(--ease-out); }
 .pill:hover .ic { transform: translateX(3px); }
 
