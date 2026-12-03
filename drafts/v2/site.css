@@ -111,6 +111,9 @@ body[data-view='home']:has(.intro.rest) .bar { visibility: hidden; }
 #content { min-height: 60vh; }
 #content.in { animation: arrive 500ms var(--ease-out) both; }
 @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+/* Scroll reveal (reveal.js): each section fades in and rises 16 px over 700 ms as it comes into view. */
+.rv { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.rv.rv-in { opacity: 1; transform: none; }
 /* Every page uses the same width (.bleed: nearly the full screen) and the same gaps: --block-gap between boxes and
    rows, --section-gap below the content. Tabs carry no big title: the about section above introduces them. */
 .tab-body { padding-bottom: var(--section-gap); }
@@ -253,6 +256,19 @@ mark.hl { color: inherit; background: linear-gradient(color-mix(in srgb, var(--h
    line, a large heading in capitals with a Honey offset, then the six items in a grid divided by 1 px lines,
    each a title in capitals and one sentence of about the same length. Ink on Oat is 13:1. */
 .inc { margin-inline: calc(50% - 50vw); padding: var(--space-9) var(--page-pad); background: #EFE6CC; color: var(--ink); text-align: center; }
+/* Inverted (Shawn, 2026-12-03): Ink edge to edge, Oat type (13:1), the titles and the heading's offset in Honey (7.3:1),
+   the lines and icons a shade lighter than the Ink. These override the Oat values below. */
+.inc.inc { position: relative; isolation: isolate; background: var(--ink); color: #EFE6CC;
+  --inc-line: color-mix(in srgb, #EFE6CC 18%, var(--ink)); }
+.inc .inc-list h3 { color: var(--honey); }
+.inc .inc-ic { --cut: var(--ink); color: color-mix(in srgb, #EFE6CC 7%, var(--ink)); }
+/* the cursor spotlight (reveal.js sets --sx/--sy): a soft Honey light about 420 px wide under the pointer, screened
+   over the band so it lifts the ground, the icons and the type alike; fades in and out over 600 ms. Mouse only. */
+.inc::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: radial-gradient(210px circle at var(--sx, 50%) var(--sy, 50%), rgb(224 161 58 / .16), rgb(224 161 58 / .06) 55%, transparent 100%);
+  transition: opacity 600ms var(--ease); }
+.inc.lit::after { opacity: 1; }
+
 .inc-in { max-width: 1120px; margin-inline: auto; }
 .inc-kicker { font: italic 400 var(--fs-h2)/1.2 var(--font-display); }
 .inc h2 { max-width: 18ch; margin: var(--space-2) auto var(--space-8); font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem); line-height: 1.1;
